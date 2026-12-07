@@ -1,0 +1,151 @@
+{
+ "whatsapp": "919489456491",
+ "categories": [
+  "Food Packaging",
+  "Covers & Bags",
+  "Wooden Cutlery",
+  "Plates, Bowls & Tableware",
+  "PET Containers",
+  "Cups, Glasses & Drinkware"
+ ],
+ "products": [
+  {
+   "id": "p1",
+   "name": "Kraft Food Box",
+   "category": "Food Packaging",
+   "desc": "Folding kraft box for meals, snacks and bakery items. Food-grade, leak resistant.",
+   "specs": {
+    "Material": "300 GSM kraft board"
+   },
+   "sizes": [
+    "750 ml",
+    "1000 ml",
+    "1300 ml"
+   ],
+   "colors": [
+    "Kraft brown"
+   ],
+   "price": "",
+   "status": "active",
+   "image": "",
+   "brand": "Natraj",
+   "packQty": 50,
+   "caseQty": 1000
+  },
+  {
+   "id": "p2",
+   "name": "Bakery Paper Bag",
+   "category": "Covers & Bags",
+   "desc": "Grease-resistant paper bag for bread, buns and puffs.",
+   "specs": {
+    "Material": "40 GSM kraft paper"
+   },
+   "sizes": [
+    "5x9 in",
+    "7x11 in"
+   ],
+   "colors": [
+    "Kraft brown",
+    "White"
+   ],
+   "price": "",
+   "status": "active",
+   "image": "",
+   "brand": "Green Lifestyle",
+   "packQty": 100,
+   "caseQty": 5000
+  },
+  {
+   "id": "p3",
+   "name": "Wooden Spoon",
+   "category": "Wooden Cutlery",
+   "desc": "Smooth birchwood spoon, individually safe for food contact.",
+   "specs": {
+    "Material": "Birchwood"
+   },
+   "sizes": [
+    "110 mm",
+    "160 mm"
+   ],
+   "colors": [
+    "Natural"
+   ],
+   "price": "",
+   "status": "active",
+   "image": "",
+   "brand": "Ezee",
+   "packQty": 100,
+   "caseQty": 10000
+  },
+  {
+   "id": "p4",
+   "name": "Paper Bowl",
+   "category": "Plates, Bowls & Tableware",
+   "desc": "PE-coated paper bowl for soups, curries and desserts.",
+   "specs": {
+    "Material": "250 GSM paper"
+   },
+   "sizes": [
+    "350 ml",
+    "500 ml",
+    "750 ml"
+   ],
+   "colors": [
+    "White",
+    "Kraft brown"
+   ],
+   "price": "",
+   "status": "active",
+   "image": "",
+   "brand": "Grace",
+   "packQty": 25,
+   "caseQty": 1000
+  },
+  {
+   "id": "p5",
+   "name": "PET Clear Container",
+   "category": "PET Containers",
+   "desc": "Crystal-clear PET container with snap lid for salads and sweets.",
+   "specs": {
+    "Material": "Food-grade PET"
+   },
+   "sizes": [
+    "250 ml",
+    "500 ml"
+   ],
+   "colors": [
+    "Clear"
+   ],
+   "price": "",
+   "status": "active",
+   "image": "",
+   "brand": "Natraj",
+   "packQty": 40,
+   "caseQty": 2000
+  },
+  {
+   "id": "p6",
+   "name": "Paper Cup",
+   "category": "Cups, Glasses & Drinkware",
+   "desc": "Double-wall hot cup that stays comfortable to hold.",
+   "specs": {
+    "Material": "280 GSM paper"
+   },
+   "sizes": [
+    "90 ml",
+    "150 ml",
+    "250 ml"
+   ],
+   "colors": [
+    "White",
+    "Kraft brown"
+   ],
+   "price": "",
+   "status": "active",
+   "image": "",
+   "brand": "Grace",
+   "packQty": 25,
+   "caseQty": 2500
+  }
+ ]
+}

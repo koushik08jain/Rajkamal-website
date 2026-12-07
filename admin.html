@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Catalogue admin — Rajkamal Enterprises</title>
+<style>
+:root{--bg:#FAF8F3;--ink:#1C1917;--green:#2F4F3E;--clay:#C8583A;--line:#E3DCCB;--mute:#6b665d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+.w{max-width:820px;margin:0 auto;padding:1rem}
+h1{font-size:1.5rem;margin:.2rem 0 1rem}h2{font-size:1.1rem;margin:0 0 .6rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+label{display:block;font-size:.8rem;color:var(--mute);margin-top:.6rem}
+input,select,textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;padding:.5rem .9rem}
+button.p{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+button.d{color:#a3260f}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.item{display:flex;gap:.8rem;align-items:center;border-top:1px solid var(--line);padding:.7rem 0}
+.item img,.ph{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#EADFC8;display:grid;place-items:center;flex:none}
+.item .t{flex:1;min-width:0}.item small{color:var(--mute)}
+.tag{font-size:.7rem;padding:.1rem .5rem;border-radius:99px;background:#e6efe9;color:var(--green)}
+.tag.out{background:#fbe7e2;color:#a3260f}.tag.hidden{background:#eee;color:#555}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+dialog{border:0;border-radius:14px;max-width:560px;width:calc(100% - 1.5rem);padding:1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.msg{padding:.6rem .8rem;border-radius:8px;margin-bottom:1rem;font-size:.9rem}
+.ok{background:#e6efe9}.err{background:#fbe7e2}
+.hide{display:none}
+#prev{max-width:140px;border-radius:8px;margin-top:.4rem;display:block}
+</style>
+</head>
+<body><div class="w">
+<h1>Catalogue admin</h1>
+<div id="msg"></div>
+
+<div class="panel" id="login">
+  <h2>Connect to your GitHub repository</h2>
+  <div class="two"><div><label>GitHub username</label><input id="owner" autocomplete="off"></div>
+  <div><label>Repository name</label><input id="repo" autocomplete="off"></div></div>
+  <label>Branch</label><input id="branch" value="main">
+  <label>Access token (fine-grained, Contents: read &amp; write on this repo only)</label>
+  <input id="token" type="password" autocomplete="off">
+  <p style="font-size:.8rem;color:var(--mute)">Saved only in this browser. Only someone with your token can change the catalogue.</p>
+  <button class="p" id="connect">Connect and load products</button>
+</div>
+
+<div id="main" class="hide">
+  <div class="bar">
+    <button class="p" id="add">+ Add product</button>
+    <button class="p" id="publish" style="background:var(--clay);border-color:var(--clay)" disabled>Publish changes</button>
+    <button id="logout">Disconnect</button>
+    <span id="dirty" style="font-size:.85rem;color:var(--mute)"></span>
+  </div>
+  <div class="panel"><h2>Categories</h2>
+    <input id="cats" aria-label="Categories, comma separated">
+    <p style="font-size:.8rem;color:var(--mute);margin:.4rem 0 0">Separate with commas. These appear as filters on the website.</p>
+  </div>
+  <div class="panel"><h2>Products (<span id="n">0</span>)</h2><div id="list"></div></div>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="f">
+  <h2 id="dt">Product</h2>
+  <label>Name</label><input id="name" required>
+  <div class="two"><div><label>Category</label><select id="category"></select></div>
+  <div><label>Price (optional, e.g. ₹4.50 / pc)</label><input id="price"></div></div>
+  <div class="two"><div><label>Brand (optional)</label><input id="brand"></div><div><label>Pieces per packet</label><input id="packQty" type="number" min="0"></div></div>
+  <label>Pieces per box / case</label><input id="caseQty" type="number" min="0">
+  <label>Description</label><textarea id="desc" rows="2"></textarea>
+  <label>Details, one per line as "Label: value" (e.g. Material: 300 GSM kraft, Dimensions: 10 x 14 in)</label>
+  <textarea id="specs" rows="4"></textarea>
+  <label>Sizes (comma separated)</label><input id="sizes">
+  <label>Colours (comma separated)</label><input id="colors">
+  <label>Status</label>
+  <select id="status"><option value="active">In stock (visible)</option><option value="out">Out of stock (shown, cannot be added)</option><option value="hidden">Discontinued (hidden from website)</option></select>
+  <label>Picture</label><input id="img" type="file" accept="image/*"><img id="prev" class="hide" alt="">
+  <div class="bar" style="margin:1rem 0 0"><button class="p" id="save" value="save">Save product</button><button value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cfg={},data=null,sha=null,pending={},editing=null,dirty=false;
+const b64e=s=>btoa(unescape(encodeURIComponent(s)));
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+const say=(t,c)=>{$("#msg").innerHTML=t?`<div class="msg ${c}">${esc(t)}</div>`:""};
+const api=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${p}`,{...o,headers:{Authorization:"Bearer "+cfg.token,Accept:"application/vnd.github+json","Content-Type":"application/json"}}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.message||r.status);return j});
+const mark=d=>{dirty=d;$("#publish").disabled=!d;$("#dirty").textContent=d?"Unpublished changes":""};
+
+try{cfg=JSON.parse(localStorage.getItem("rk_admin")||"{}")}catch(e){}
+["owner","repo","branch","token"].forEach(k=>{if(cfg[k])$("#"+k).value=cfg[k]});
+if(cfg.token&&cfg.owner)load();
+
+$("#connect").onclick=()=>{cfg={owner:$("#owner").value.trim(),repo:$("#repo").value.trim(),branch:$("#branch").value.trim()||"main",token:$("#token").value.trim()};
+  try{localStorage.setItem("rk_admin",JSON.stringify(cfg))}catch(e){}load()};
+$("#logout").onclick=()=>{try{localStorage.removeItem("rk_admin")}catch(e){}location.reload()};
+
+async function load(){
+  say("Loading…","ok");
+  try{const j=await api(`products.json?ref=${cfg.branch}`);sha=j.sha;data=JSON.parse(b64d(j.content));
+    $("#login").classList.add("hide");$("#main").classList.remove("hide");say("");draw()}
+  catch(e){say("Could not connect: "+e.message+". Check username, repository, branch and token.","err")}
+}
+function draw(){
+  $("#cats").value=data.categories.join(", ");
+  $("#n").textContent=data.products.length;
+  $("#list").innerHTML=data.products.map((p,i)=>`<div class="item">
+    ${pending[p.image]?`<img src="${pending[p.image].url}" alt="">`:p.image?`<img src="${esc(p.image)}" alt="">`:'<div class="ph">📦</div>'}
+    <div class="t"><strong>${esc(p.name)}</strong> <span class="tag ${p.status}">${p.status==="out"?"Out of stock":p.status==="hidden"?"Discontinued":"In stock"}</span><br><small>${esc(p.category)}${p.price?" · "+esc(p.price):""}</small></div>
+    <button data-e="${i}">Edit</button><button class="d" data-d="${i}">Delete</button></div>`).join("")||'<p style="color:var(--mute)">No products yet.</p>';
+}
+$("#cats").onchange=()=>{data.categories=$("#cats").value.split(",").map(s=>s.trim()).filter(Boolean);mark(true)};
+$("#list").onclick=e=>{
+  const ed=e.target.closest("[data-e]"),dl=e.target.closest("[data-d]");
+  if(ed)open(+ed.dataset.e);
+  if(dl&&confirm("Delete this product permanently? (To just hide it, use Edit and set Discontinued.)")){data.products.splice(+dl.dataset.d,1);mark(true);draw()}
+};
+$("#add").onclick=()=>open(-1);
+function open(i){
+  editing=i;const p=i<0?{name:"",category:data.categories[0]||"",desc:"",specs:{},sizes:[],colors:[],price:"",status:"active",image:""}:data.products[i];
+  $("#dt").textContent=i<0?"Add product":"Edit product";
+  $("#name").value=p.name;$("#brand").value=p.brand||"";$("#packQty").value=p.packQty||"";$("#caseQty").value=p.caseQty||"";$("#price").value=p.price||"";$("#desc").value=p.desc||"";
+  $("#category").innerHTML=data.categories.map(c=>`<option ${c===p.category?"selected":""}>${esc(c)}</option>`).join("");
+  $("#specs").value=Object.entries(p.specs||{}).map(([k,v])=>k+": "+v).join("\n");
+  $("#sizes").value=(p.sizes||[]).join(", ");$("#colors").value=(p.colors||[]).join(", ");
+  $("#status").value=p.status||"active";$("#img").value="";
+  const pv=$("#prev");if(p.image){pv.src=pending[p.image]?pending[p.image].url:p.image;pv.classList.remove("hide")}else pv.classList.add("hide");
+  $("#dlg").showModal();
+}
+const split=s=>s.split(",").map(x=>x.trim()).filter(Boolean);
+$("#f").onsubmit=async e=>{
+  if(e.submitter&&e.submitter.value!=="save")return;
+  const old=editing<0?{}:data.products[editing];
+  const specs={};$("#specs").value.split("\n").forEach(l=>{const k=l.indexOf(":");if(k>0)specs[l.slice(0,k).trim()]=l.slice(k+1).trim()});
+  const p={id:old.id||"p"+Date.now(),name:$("#name").value.trim(),category:$("#category").value,desc:$("#desc").value.trim(),specs,sizes:split($("#sizes").value),colors:split($("#colors").value),price:$("#price").value.trim(),brand:$("#brand").value.trim(),packQty:+$("#packQty").value||0,caseQty:+$("#caseQty").value||0,status:$("#status").value,image:old.image||""};
+  const f=$("#img").files[0];
+  if(f){const r=await shrink(f);const path="img/"+p.id+"-"+Date.now()+".jpg";pending[path]=r;p.image=path}
+  if(editing<0)data.products.push(p);else data.products[editing]=p;
+  mark(true);draw();
+};
+function shrink(file){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const url=c.toDataURL("image/jpeg",.82);res({url,b64:url.split(",")[1]})};im.src=URL.createObjectURL(file)})}
+
+$("#publish").onclick=async()=>{
+  $("#publish").disabled=true;say("Publishing… please wait.","ok");
+  try{
+    for(const [path,r] of Object.entries(pending)){
+      if(!data.products.some(p=>p.image===path))continue;
+      await api(path,{method:"PUT",body:JSON.stringify({message:"Add product image",content:r.b64,branch:cfg.branch})});
+    }
+    const j=await api("products.json",{method:"PUT",body:JSON.stringify({message:"Update catalogue",content:b64e(JSON.stringify(data,null,2)),sha,branch:cfg.branch})});
+    sha=j.content.sha;pending={};mark(false);
+    say("Published. The website updates in about 1 minute.","ok");
+  }catch(e){say("Publish failed: "+e.message,"err");mark(true)}
+};
+window.onbeforeunload=()=>dirty?"Unpublished changes":undefined;
+</script>
+</div></body>
+</html>

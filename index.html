@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajkamal Enterprises — Food & Bakery Packaging, Coimbatore</title>
+<meta name="description" content="Browse food-grade bakery and food packaging with sizes, colours and MOQ. Send your requirement on WhatsApp and get a factory-direct quotation.">
+<meta name="theme-color" content="#2F4F3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F3;--ink:#1C1917;--green:#2F4F3E;--clay:#C8583A;--line:#E3DCCB;--mute:#6b665d;--soft:#F1EDE3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.mono{font-family:'JetBrains Mono',monospace}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding:0 1.3rem}
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:.6rem;padding-bottom:.6rem}
+header img{height:50px;display:block}
+.bagbtn{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:.7rem 1.1rem;font:700 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+section{padding:3.5rem 0}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);max-width:11ch}
+.hero h1 em{color:var(--clay);font-style:normal}
+.hero p.l{max-width:50ch;font-size:1.15rem;color:#3d3a34;margin:1.4rem 0 1.8rem}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:99px;padding:1rem 1.6rem;font-weight:700}
+h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:1rem}
+.lead{max-width:55ch;color:var(--mute);font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:.6rem 1.1rem;font:500 .85rem 'JetBrains Mono',monospace;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem}
+.card,.box{background:#fff;border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%)}
+.card{display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;background:linear-gradient(135deg,#EADFC8,#D9C7A0);display:grid;place-items:center;font-size:3.2rem;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:.7rem;bottom:.7rem;background:var(--ink);color:#fff;padding:.2rem .6rem;font-size:.75rem}
+.cb{padding:1.1rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+.cat{font-size:.75rem;color:var(--clay)}
+.card h3{font-size:1.35rem}.card p{margin:0;color:var(--mute);font-size:.93rem}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.9rem}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+.price{font-weight:800}
+label.f{font-size:.78rem;color:var(--mute);display:block}
+select,input,textarea{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg)}
+.row{display:flex;gap:.6rem;align-items:flex-end;margin-top:auto}
+.qty{width:105px}
+.add{width:100%;background:var(--green);color:#fff;border:0;border-radius:99px;padding:.75rem;font:700 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.add:disabled{background:#aaa;cursor:not-allowed}
+.empty{grid-column:1/-1;color:var(--mute)}
+.how{background:#1C1917;color:#fff}
+.st{display:grid;grid-template-columns:3rem 1fr;gap:1rem;border-top:1px solid #4a443d;padding:1.4rem 0}
+.n{color:var(--clay);font-family:'JetBrains Mono',monospace}
+.how h3{font-size:1.4rem;margin-bottom:.3rem}.how p{margin:0;color:#c9c3b8}
+.box{padding:1.3rem;margin-top:1.2rem}
+.box h3{margin-bottom:.8rem}
+.fld{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin-top:.6rem}
+.fld small{display:block;color:var(--mute);font-size:.7rem}.fld b{font-family:'JetBrains Mono',monospace;font-weight:500;word-break:break-all}
+.cp{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.4rem .8rem;cursor:pointer;font:inherit;font-size:.8rem}
+.wa{display:block;text-align:center;background:#00B37E;color:#06291e;border-radius:99px;padding:1rem;text-decoration:none;font-weight:800;margin-top:1.2rem}
+aside{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:var(--bg);z-index:40;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+aside.open{transform:none}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.ah h2{font-size:1.4rem;margin:0}.x{background:none;border:0;font-size:2rem;cursor:pointer;line-height:1}
+#items{flex:1;overflow:auto;padding:0 1.2rem}
+.it{border-bottom:1px solid var(--line);padding:.8rem 0;display:flex;justify-content:space-between;gap:1rem}
+.it small{color:var(--mute)}.it button{background:none;border:0;color:var(--clay);cursor:pointer;font:inherit}
+.foot{padding:1.2rem;border-top:1px solid var(--line);display:grid;gap:.6rem}
+.send{background:#00B37E;color:#06291e;border:0;border-radius:99px;padding:1rem;font:800 1rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.82rem;color:var(--mute);margin:0}
+footer{background:#1C1917;color:#a9a399;text-align:center;padding:2rem 1rem;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a href="#"><img src="img/logo.png" alt="Rajkamal Enterprises"></a>
+  <button class="bagbtn" id="openCart" aria-label="Open enquiry list">Enquiry list · <span id="count">0</span></button>
+</div></header>
+
+<section class="hero"><div class="w">
+  <p class="mono" style="font-size:.8rem;color:var(--green);margin:0">Rajkamal Enterprises · Coimbatore · Tamil Nadu</p>
+  <h1 style="margin-top:1rem">Packaging that sells <em>the bake.</em></h1>
+  <p class="l">Every box, bag, cup and container we make, with dimensions, paper specs and MOQs on display. Add what you need, send your list on WhatsApp, and we reply with a quotation. No sign-up, no online orders.</p>
+  <a class="btn" href="#shop">Shop all products ↓</a>
+</div></section>
+
+<section id="shop" style="padding-top:1rem"><div class="w">
+  <h2>Shop now</h2>
+  <p class="lead">Specs up front, no hidden fine print. Set a quantity and we quote you factory-direct.</p>
+  <input id="q" type="search" placeholder="Search by product, brand or category" aria-label="Search products" style="max-width:420px;margin-top:1.4rem">
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <div class="grid" id="grid"><p class="empty">Loading products…</p></div>
+</div></section>
+
+<section class="how"><div class="w">
+  <h2>From browsing to dispatch, in four moves.</h2>
+  <div class="st"><span class="n">/01</span><div><h3>Browse the catalogue</h3><p>Every product with dimensions, paper GSM and MOQ on display.</p></div></div>
+  <div class="st"><span class="n">/02</span><div><h3>Add what you need</h3><p>Pick size, colour and quantity (by packet or box) for each item.</p></div></div>
+  <div class="st"><span class="n">/03</span><div><h3>Send it on WhatsApp</h3><p>One button formats your whole enquiry and opens WhatsApp.</p></div></div>
+  <div class="st"><span class="n">/04</span><div><h3>Receive your quotation</h3><p>We add prices and send you a quotation on WhatsApp, with payment details and delivery time once you approve.</p></div></div>
+  </div></section>
+
+
+<section style="padding-top:0"><div class="w"><a class="wa" href="https://wa.me/919489456491" target="_blank" rel="noopener">Questions? WhatsApp us · +91 94894 56491</a></div></section>
+<footer>© Rajkamal Enterprises · Coimbatore, Tamil Nadu, India</footer>
+
+<aside id="cart" aria-label="Enquiry list" aria-hidden="true">
+  <div class="ah"><h2>Your enquiry</h2><button class="x" id="closeCart" aria-label="Close">&times;</button></div>
+  <div id="items"></div>
+  <div class="foot">
+    <input id="name" placeholder="Your name / business" autocomplete="organization">
+    <input id="city" placeholder="City / delivery location" autocomplete="address-level2">
+    <textarea id="msg" rows="2" placeholder="Printing, logo or delivery date (optional)"></textarea>
+    <button class="send" id="send" disabled>Send enquiry on WhatsApp</button>
+    <p class="note">This is an enquiry, not an order. We reply with a quotation.</p>
+  </div>
+</aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let term="",D={whatsapp:"919489456491",categories:[],products:[]},cart=[],cat="All";
+try{cart=JSON.parse(localStorage.getItem("rk_cart")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("rk_cart",JSON.stringify(cart))}catch(e){}};
+const visible=()=>D.products.filter(p=>p.status!=="hidden");
+
+fetch("products.json?v="+Date.now()).then(r=>r.json()).then(d=>{D=d;chips();render()}).catch(()=>{$("#grid").innerHTML='<p class="empty">Could not load products. Please refresh.</p>'});
+draw();
+
+const units=p=>{const u=[];if(+p.packQty)u.push({n:"Packet",pc:+p.packQty});if(+p.caseQty)u.push({n:"Box",pc:+p.caseQty});return u.length?u:[{n:"pc",pc:1}]};
+const num=n=>Number(n).toLocaleString("en-IN");
+function chips(){
+  const cats=["All",...D.categories.filter(c=>visible().some(p=>p.category===c))];
+  $("#chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function render(){
+  const l=visible().filter(p=>(cat==="All"||p.category===cat)&&(p.name+" "+p.desc+" "+(p.brand||"")+" "+p.category).toLowerCase().includes(term));
+  $("#grid").innerHTML=l.length?l.map(p=>{const out=p.status==="out",id=esc(p.id);return`
+  <article class="card">
+    <div class="thumb">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:"📦"}${out?'<span class="badge mono">Out of stock</span>':""}</div>
+    <div class="cb">
+      <span class="cat mono">${esc(p.brand?p.brand+" · ":"")}${esc(p.category)}</span>
+      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      <dl>${Object.entries({...(p.specs||{}),...(+p.packQty?{"Packet size":num(p.packQty)+" pc"}:{}),...(+p.caseQty?{"Case count":num(p.caseQty)+" pc"+(+p.packQty?" ("+Math.round(p.caseQty/p.packQty*100)/100+" packets)":"")}:{})}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <div class="price">${p.price?esc(p.price):"Price on quotation"}</div>
+      <label class="f">Size<select id="s-${id}">${(p.sizes||[]).map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>
+      <label class="f">Colour<select id="c-${id}">${(p.colors||[]).map(s=>`<option>${esc(s)}</option>`).join("")}</select></label>
+      <div class="row"><label class="f" style="flex:1">Order by<select id="u-${id}">${units(p).map(u=>`<option value="${u.n}|${u.pc}">${u.n}${u.n==="pc"?"":" ("+num(u.pc)+" pc)"}</option>`).join("")}</select></label>
+      <label class="f qty">Qty<input id="q-${id}" type="number" min="1" value="1" inputmode="numeric"></label></div>
+      <button class="add" data-add="${id}" ${out?"disabled":""}>${out?"Unavailable":"Add to enquiry"}</button>
+    </div></article>`}).join(""):'<p class="empty">No products in this category yet.</p>';
+}
+function draw(){
+  $("#count").textContent=cart.length;
+  $("#items").innerHTML=cart.length?cart.map((c,i)=>`<div class="it"><div><strong>${esc(c.name)}</strong><br><small>${esc(c.size)} · ${esc(c.color)} · Qty ${c.qty} ${esc(c.unit)}${c.unit==="pc"?"":" ("+num(c.total)+" pc)"}</small></div><button data-rm="${i}">Remove</button></div>`).join(""):'<p class="note" style="padding:1rem 0">Your enquiry is empty. Add products to begin.</p>';
+  $("#send").disabled=!cart.length;
+}
+const tog=o=>{$("#cart").classList.toggle("open",o);$("#cart").setAttribute("aria-hidden",!o)};
+$("#q").oninput=e=>{term=e.target.value.toLowerCase().trim();render()};
+$("#chips").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;chips();render()}};
+$("#grid").onclick=e=>{
+  const b=e.target.closest("[data-add]");if(!b)return;
+  const p=D.products.find(x=>x.id===b.dataset.add),id=p.id;
+  const [un,pc]=$("#u-"+id).value.split("|"),qty=Math.max(1,parseInt($("#q-"+id).value)||1);
+  cart.push({id,name:p.name,brand:p.brand||"",size:$("#s-"+id).value,color:$("#c-"+id).value,qty,unit:un,total:qty*(+pc)});
+  save();draw();b.textContent="Added ✓";setTimeout(()=>b.textContent="Add to enquiry",1200);
+};
+$("#items").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){cart.splice(+b.dataset.rm,1);save();draw()}};
+$("#openCart").onclick=()=>tog(true);$("#closeCart").onclick=()=>tog(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")tog(false)});
+document.querySelectorAll(".cp").forEach(b=>b.onclick=()=>{
+  const t=b.parentElement.querySelector("b").textContent;
+  Promise.resolve(navigator.clipboard&&navigator.clipboard.writeText(t)).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)});
+});
+$("#send").onclick=()=>{
+  let t="Hello Rajkamal Enterprises, please send me a quotation (with prices) for:\n\n";
+  cart.forEach((c,i)=>t+=`${i+1}. ${c.name}${c.brand?" ("+c.brand+")":""}\n   Size: ${c.size}\n   Colour: ${c.color}\n   Qty: ${c.qty} ${c.unit}${c.unit==="pc"?"":" = "+num(c.total)+" pc"}\n`);
+  const n=$("#name").value.trim(),ci=$("#city").value.trim(),m=$("#msg").value.trim();
+  if(n)t+=`\nName: ${n}`;if(ci)t+=`\nLocation: ${ci}`;if(m)t+=`\nNote: ${m}`;
+  window.open("https://wa.me/"+D.whatsapp+"?text="+encodeURIComponent(t),"_blank","noopener");
+};
+</script>
+</body>
+</html>
